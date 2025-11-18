@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 21:30:22 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/18 15:56:24 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/18 22:13:07 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,17 @@
 # include <unistd.h>
 
 int		ft_printf(const char *format, ...);
-size_t	ft_putchar_printf(char c);
-size_t	ft_putstr_printf(char *s);
-size_t	ft_putnbr_printf(int n);
-size_t	ft_putnbr_unsigned_printf(unsigned int nb);
-size_t	ft_putcharpointer_printf(char c);
-size_t	ft_strlen(const char *str);
-size_t	ft_putnbr_base_x(long i , const char *base);
-size_t	ft_condition(char formati, va_list args);
+int	ft_putchar_printf(char c);
+int	ft_putstr_printf(char *s);
+int	ft_putnbr_printf(int n);
+int	ft_putnbr_unsigned_printf(unsigned int nb);
+int	ft_putcharpointer_printf(char c);
+int	ft_strlen(const char *str);
+int	ft_putnbr_base_x(int nb, char *base);
+int	ft_condition(char formati, va_list args);
 int		ft_printf(const char *format, ...);
+
+ int	ft_strlenint(long n);
+
 
 #endif

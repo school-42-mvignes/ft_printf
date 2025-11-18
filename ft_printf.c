@@ -6,80 +6,90 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 20:23:09 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/18 16:25:44 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/18 22:57:45 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libftprintf.h"
 
-/* int	ft_verif(char c)
+/*
+normal;
+1. %c = simple caratectaire
+2. %s = chaine de carataire
+3. %p = pointeur
+4. %d = decimal
+5. %i = entier
+6. %u = unsigned decimal
+7. %x = hexadecimal (base 16) min
+8. %X = hexadecimal (base 16) MAJ
+9. %% = en poucentage
+
+flags;
+1. #
+2. ' '
+3. +
+*/
+int	ft_condition(char formati, va_list args)
 {
-	int i;
-	char	*str;
+	int	calcul;
 
-	i = 0;
-	str = "cspdiuxX%";
-	while (str[i])
-	{
-		if (c == str[i])
-			return (1);
-	}
-	return (0);
-} */
-
-size_t	ft_condition(char formati, va_list args)
-{
-	int	total;
-
-	total = 0;
-	// if (!ft_verif(formati))
-	// 	return (0);
+	calcul = 0;
 	if (formati == 'c')
-	{
-		total += ft_putchar_printf(va_arg(args, int));
-	}
+		calcul += ft_putchar_printf(va_arg(args, int));
 	else if (formati == 's')
-		total += ft_putstr_printf(va_arg(args, char *));
+		calcul += ft_putstr_printf(va_arg(args, char *));
 	// else if (formati == 'p')
 	// 	total += ft_putstr_printf(&args); // a voir
 	else if (formati == 'd' || formati == 'i')
-		total += ft_putnbr_printf(va_arg(args, int));
+		calcul += ft_putnbr_printf(va_arg(args, int));
 	else if (formati == 'u')
-		total += ft_putnbr_unsigned_printf(va_arg(args, unsigned int));
+		calcul += ft_putnbr_unsigned_printf(va_arg(args, unsigned int));
 	else if (formati == 'x')
-		total += ft_putnbr_base_x(va_arg(args, long), "0123456789abcdef");
+		calcul += ft_putnbr_base_x(va_arg(args, long), "0123456789abcdef");
 	else if (formati == 'X')
-		total += ft_putnbr_base_x(va_arg(args, long), "0123456789ABCDEF");
-	 	// else if (formati == '%')
-		// 	; // passer en int, puis mettre en poncentage (/100);
-	return (total);
+		calcul += ft_putnbr_base_x(va_arg(args, long), "0123456789ABCDEF");
+	else if (formati == '%')
+		calcul += write(1, '%', 1);
+	return (calcul);
 }
 
 int	ft_printf(const char *format, ...)
 {
-	int		i;
-	size_t	total;
 	va_list	args;
+	int		total;
 
-	i = 0;
-	total = 0;
+	int i; // Avancer dans la string
+	int j; // Retirer le %
 	va_start(args, format);
-	while (format[i])
+	i = 0;
+	j = 0;
+	total = 0;
+	while (format[i] != '\0')
 	{
 		if (format[i] == '%')
 		{
- 			total += ft_condition(format[i + 1], args);
-			i += 2;
+			total += ft_condition(format[i + 1], args);
+			i++;
+			j++;
 		}
 		else
-			total += ft_putchar_printf(format[i++]);
+			total += write(1, &format[i], 1);
+		i++;
 	}
 	va_end(args);
-	printf("%zu", total);
+	printf("%d", total - j);
 	return (total);
 }
 
-int	main(void)
+/* int main(void)
+{
+	ft_printf("0123456789");
+	ft_printf("0123456789");
+	ft_printf("0123456789");
+	ft_printf("123456789");
+} */
+
+/* int	main(void)
 {
 	char	*a;
 	char	*b;
@@ -93,7 +103,7 @@ int	main(void)
 	unsigned int	la;
 	int	bcp;
 	int bcp2;
-	
+
 	ici = 42;
 	la = -42;
 	bcp = 4000;
@@ -119,8 +129,8 @@ int	main(void)
 	printf("/ / / /");
 	printf("%i/", ici);
 	printf("%i/", la);
-	printf("%u/", bcp);
-	printf("%u/", bcp2);
+	printf("%d/", bcp);
+	printf("%d/", bcp2);
 	printf("\n/////ft_printf/////\n");
 	ft_printf ("%s", a);
 	ft_printf ("%s", b);
@@ -133,57 +143,23 @@ int	main(void)
 	ft_printf("/ / / /");
 	ft_printf("%i/", ici);
 	ft_printf("%i/", la);
-	ft_printf("%u/", bcp);
-	ft_printf("%u/", bcp2);
-}
+	ft_printf("%d/", bcp);
+	ft_printf("%d/", bcp2);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* int	main(int argc, char const *argv[])
-{
-	int	i;
-
-	i = 0;
-	while (argc > i)
-	{
-		printf("%s\n", "test");
-		printf("%s\n", "----------") ft_printf("%s", "test");
-		i++;
-	}
-	return (0);
+	printf("\n\n\n\n\n");
+	int total_int = (ft_strlenint(ici) + ft_strlenint(la) + ft_strlenint(bcp)
+			+ ft_strlenint(bcp2));
+	int total_char = (ft_strlen(a) + ft_strlen(b) + ft_strlen(c) + ft_strlen(d)
+			+ ft_strlen(e) + ft_strlen(f) + ft_strlen(g));
+	int total_reel = (total_int + total_char);
+	printf("total int :");
+	printf("%d\n",total_int);
+	printf("total char :");
+	printf("%d\n",total_char);
+	printf("total reel :");
+	printf("%d\n",total_reel);
 } */
 
-/*
-normal
-1. %c = simple caratectaire
-2. %s = chaine de carataire
-3. %p = pointeur
-4. %d = decimal
-5. %i = entier
-6. %u = unsigned decimal
-7. %x = hexadecimal (base 16) min
-8. %X = hexadecimal (base 16) MAJ
-9. %% = en poucentage
-
-flags;
-1. #
-2. ' '
-3. +
-*/
 /* int	main(void)
 {
 	void	*ptrnull;
@@ -194,8 +170,10 @@ flags;
 	printf("--- Comparatif printf | ft_printf\n");
 	printf("Count = %i | %i\n\n", printf("%c\n", 'a'), ft_printf("%c\n", 'a'));
 	printf("Count = %i | %i\n\n", printf("%s\n", "ft"), ft_printf("%s\n","ft"));
-	printf("Count = %i | %i\n\n", printf("%s\n", (char *) NULL), ft_printf("%s\n", (char *) NULL));
-	printf("Count = %i | %i\n\n", printf("%p\n", ptrnull), ft_printf("%p\n", ptrnull));
+	printf("Count = %i | %i\n\n", printf("%s\n", (char *) NULL),
+		ft_printf("%s\n", (char *) NULL));
+	printf("Count = %i | %i\n\n", printf("%p\n", ptrnull), ft_printf("%p\n",
+			ptrnull));
 	printf("Count = %i | %i\n\n", printf("%p\n", str), ft_printf("%p\n", str));
 	printf("Count = %i | %i\n\n", printf("%i\n", -42), ft_printf("%i\n", -42));
 	printf("Count = %i | %i\n\n", printf("%u\n", 42), ft_printf("%u\n", 42));

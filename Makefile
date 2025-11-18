@@ -6,12 +6,15 @@
 #    By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/17 14:32:46 by mvignes           #+#    #+#              #
-#    Updated: 2025/11/18 08:58:54 by mvignes          ###   ########.fr        #
+#    Updated: 2025/11/18 22:50:41 by mvignes          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 SRCS= ft_printf.c\
-	  ft_fonctionc.c\
+	  ft_print_char.c\
+	  ft_print_int.c
+	  ft_fonction_autre.c\
+	  ft_fonction_size.c\
 	   
 	  
 
