@@ -6,37 +6,65 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 22:51:01 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/18 22:51:17 by mvignes          ###   ########.fr       */
+/*   Updated: 2025/11/19 15:11:08 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libftprintf.h"
-
-int	ft_putnbr_printf(int n)
+#include "ft_printf.h"
+// Pour tout les int, long, ... sauf pointeur
+int	ft_putnbr_printf(long long nb, char *base)
 {
-	int	i;
+	int		i;
+	long	size;
 
 	i = 0;
-	if (n == -2147483648)
+	size = ft_strlen(base);
+	if (nb < 0)
 	{
-		i += ft_putstr_printf("-2147483648");
+		i += ft_putchar_printf('-');
+		nb *= -1;
 	}
-	else if (n < 0)
-	{
-		ft_putchar_printf('-');
-		ft_putnbr_printf(-n);
-	}
-	else if (n >= 0 && n <= 9)
-		i += ft_putchar_printf(n + '0');
-	else
-	{
-		ft_putnbr_printf(n / 10);
-		ft_putnbr_printf(n % 10);
-	}
+	if (nb >= size)
+		i += ft_putnbr_printf(nb / size, base);
+	i += ft_putchar_printf(base[nb % size]);
 	return (i);
 }
 
-int	ft_putnbr_unsigned_printf(unsigned int nb)
+// Pour les pointers
+int	ft_pointeur(uintptr_t p, char *base)
+{
+	int	len;
+
+	len = 0;
+	if (!p)
+	{
+		len += ft_putstr_printf("(nil)");
+		return (len);
+	}
+	ft_putstr_printf("0x");
+	len = 2;
+	len += ft_pointer_printf(p, base);
+	return (len);
+}
+
+int	ft_pointer_printf(unsigned long nb, char *base)
+{
+	int				i;
+	unsigned long	size;
+
+	i = 0;
+	size = ft_strlen(base);
+	if (nb < 0)
+	{
+		i += ft_putchar_printf('-');
+		nb *= -1;
+	}
+	if (nb >= size)
+		i += ft_putnbr_printf(nb / size, base);
+	i += ft_putchar_printf(base[nb % size]);
+	return (i);
+}
+/* int	ft_putnbr_unsigned_printf(unsigned int nb)
 {
 	int i;
 
@@ -45,4 +73,4 @@ int	ft_putnbr_unsigned_printf(unsigned int nb)
 		i += ft_putnbr_unsigned_printf(nb / 10);
 	i += ft_putchar_printf(nb % 10 + '0');
 	return (i);
-}
+} */
