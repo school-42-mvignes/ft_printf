@@ -6,7 +6,7 @@
 /*   By: mvignes <mvignes@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/16 20:23:09 by mvignes           #+#    #+#             */
-/*   Updated: 2025/11/19 15:08:29 by mvignes          ###   ########.fr       */
+/*   Updated: 2026/03/02 21:58:39 by mvignes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,3 +78,128 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (total);
 }
+/* 
+int	main(void)
+{
+	int	num;
+	int	res;
+	char	*test = NULL;
+
+	
+	printf("\n\n1.%%c\n\n2.%%s\n\n3.%%p\n\n4.%%d\n\n5.%%i\n\n6.%%u\n\n7.%%x\n\n8.%%X\n\n9.%%%%\n\n				SELECT NUM  : ");
+	scanf("%d", &num);
+			printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+	if (num == 1)
+	{
+		printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%c   %c   %c   %c   %c   %c   %c   %c", 0, -15, 15, 155, 227, 255, -155, 355);
+		printf("\n\n RESULT : %d", res);
+		printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%c   %c   %c   %c   %c   %c   %c   %c", 0, -15, 15, 155, 227, 255, -155, 355);
+		printf("\n\n RESULT : %d", res);
+				printf("\n\n\n\n\n\n");
+
+	}
+	if (num == 2)
+	{
+				printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%s   %s   %s   %s   %s   %s   %s", "0", test, "test", "fonction", "\0", "voyons", "n");
+		printf("\n\n RESULT : %d", res);
+				printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%s   %s   %s   %s   %s   %s   %s", "0", test, "test", "fonction", "\0", "voyons", "n");
+		printf("\n\n RESULT : %d", res);
+				printf("\n\n\n\n\n\n");
+
+	}
+	if (num == 3)
+	{
+						printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%p   %p", (void*)LONG_MAX, (void*)LONG_MIN);
+		printf("\n\n RESULT : %d", res);
+					printf("\033[00m \033[35;1m");
+ 		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%p   %p", (void*)LONG_MAX, (void*)LONG_MIN);
+		printf("\n\n RESULT : %d", res);
+		printf("\n\n\n\n\n\n");
+	}
+	if (num == 4)
+	{
+							printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d", 2147483647, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -2147483647);
+		printf("\n\n RESULT : %d", res);
+			printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d   %d", 2147483647, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -2147483647);
+		printf("\n\n RESULT : %d", res);
+		printf("\n\n\n\n\n\n");
+	}
+	if (num == 5)
+	{
+						printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i", 2147483647, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -2147483647);
+		printf("\n\n RESULT : %d", res);
+			printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i   %i", 2147483647, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -2147483647);
+		printf("\n\n RESULT : %d", res);
+		printf("\n\n\n\n\n\n");
+	}
+	if (num == 6)
+	{
+			{
+							printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u", 2147483647, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -2147483647);
+		printf("\n\n RESULT : %d", res);
+			printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u   %u", 2147483647, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -2147483647);
+		printf("\n\n RESULT : %d", res);
+		printf("\n\n\n\n\n\n");
+	}
+	}
+	if (num == 7)
+	{
+									printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x", 429496729, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -429496729);
+		printf("\n\n RESULT : %d", res);
+			printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x   %x", 429496729, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -429496729);
+		printf("\n\n RESULT : %d", res);
+		printf("\n\n\n\n\n\n");
+	}
+	if (num == 8)
+	{
+									printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("%X   %X   %X   %X   %X   %X   %X   %X   %X   %x   %X   %X   %X   %X", 429496729, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -429496729);
+		printf("\n\n RESULT : %d", res);
+			printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("%X   %X   %X   %X   %X   %X   %X   %X   %X   %x   %X   %X   %X   %X", 429496729, 2555555, 21, 2, 0 -1, -9, -10, -11, -14, -15, -16, -99, -5545454, -429496729);
+		printf("\n\n RESULT : %d", res);
+		printf("\n\n\n\n\n\n");
+	}
+	if (num == 9)
+		{
+									printf("\033[0;32m");
+		printf ("\n\n\n				 PRINTF\n\n");
+		res = printf("  %%  %%  %%  ");
+		printf("\n\n RESULT : %d", res);
+			printf("\033[00m \033[35;1m");
+		printf("\n\n\n\n\n				FT_PRINTF\n\n");
+		res = ft_printf("  %%  %%  %%  ");
+		printf("\n\n RESULT : %d", res);
+		printf("\n\n\n\n\n\n");
+	}
+}
+ */
