@@ -25,7 +25,7 @@ RM		= rm -f
 OBJS	  = $(SRCS:.c=.o)
 
 %.o: %.c $(INC)
-	$(CC) -I $(INC) -c $< -o $@ 
+	$(CC) -c $< -o $@
 
 all: $(NAME)
 

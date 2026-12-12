@@ -54,11 +54,6 @@ int	ft_pointer_printf(unsigned long nb, char *base)
 
 	i = 0;
 	size = ft_strlen(base);
-	if (nb < 0)
-	{
-		i += ft_putchar_printf('-');
-		nb *= -1;
-	}
 	if (nb >= size)
 		i += ft_putnbr_printf(nb / size, base);
 	i += ft_putchar_printf(base[nb % size]);
