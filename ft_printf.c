@@ -29,26 +29,26 @@ flags;
 2. ' '
 3. +
 */
-int	ft_condition(char formati, va_list args)
+int	ft_condition(char formati, va_list *args)
 {
 	int	calcul;
 
 	calcul = 0;
 	if (formati == 'c')
-		calcul += ft_putchar_printf(va_arg(args, int));
+		calcul += ft_putchar_printf(va_arg(*args, int));
 	else if (formati == 's')
-		calcul += ft_putstr_printf(va_arg(args, char *));
+		calcul += ft_putstr_printf(va_arg(*args, char *));
 	else if (formati == 'p')
-		calcul += ft_pointeur(va_arg(args, uintptr_t), "0123456789abcdef");
+		calcul += ft_pointeur(va_arg(*args, uintptr_t), "0123456789abcdef");
 	else if (formati == 'd' || formati == 'i')
-		calcul += ft_putnbr_printf(va_arg(args, int), "0123456789");
+		calcul += ft_putnbr_printf(va_arg(*args, int), "0123456789");
 	else if (formati == 'u')
-		calcul += ft_putnbr_printf(va_arg(args, unsigned int), "0123456789");
+		calcul += ft_putnbr_printf(va_arg(*args, unsigned int), "0123456789");
 	else if (formati == 'x')
-		calcul += ft_putnbr_printf(va_arg(args, unsigned int),
+		calcul += ft_putnbr_printf(va_arg(*args, unsigned int),
 				"0123456789abcdef");
 	else if (formati == 'X')
-		calcul += ft_putnbr_printf(va_arg(args, unsigned int),
+		calcul += ft_putnbr_printf(va_arg(*args, unsigned int),
 				"0123456789ABCDEF");
 	else if (formati == '%')
 		calcul += ft_putchar_printf('%');
@@ -68,7 +68,7 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			total += ft_condition(format[i + 1], args);
+			total += ft_condition(format[i + 1], &args);
 			i++;
 		}
 		else

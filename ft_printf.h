@@ -21,7 +21,7 @@
 
 // ft_printf.c
 int	ft_printf(const char *format, ...);
-int	ft_condition(char formati, va_list args);
+int	ft_condition(char formati, va_list *args);
 
 // ft_print_char.c
 int	ft_putchar_printf(char c);
